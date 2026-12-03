@@ -105,6 +105,18 @@ edit(11, '<h2>來源、對話、工作室</h2>', '<h2>備課工作區的三大�
 edit(14, '這 30 分鐘，學你自己想學的。', '先學你自己想學的。')
 edit(14, '<h2>自由主題自主學習</h2>', '<h2>暖身：自由主題自主學習</h2>')
 edit(16, '<span>我的來源與可信程度〔請填寫〕</span>', '<span>記下每份來源的作者、日期與可信程度。</span>')
+# Life-topic exploration: approachable questions with independent copy buttons.
+life_prompts = [
+    ('入門認識', '我想學習〔咖啡〕，請根據勾選來源，用初學者聽得懂的方式介紹三個入門重點，各舉一個生活例子。'),
+    ('生活應用', '我對〔攝影〕有興趣，請根據勾選來源，告訴我三個今天就能用在生活中的小技巧，並說明怎麼做。'),
+    ('動手嘗試', '我想開始〔種植物〕，請根據勾選來源，設計一個新手能完成的小練習，列出準備物品、操作步驟與觀察重點。'),
+    ('延伸探索', '我想多了解〔旅行〕，請根據勾選來源，提出三個值得繼續探索的有趣問題，讓我選一個再聊下去。'),
+]
+S[18] = make('content life-dialogue', '對話與整理', '<p class="small">把〔 〕裡的主題換成你的興趣，選一句開始聊。</p><div class="life-prompts">' + ''.join(f'<div class="prompt"><div class="prompt-top"><span>{label}</span><button class="copy" data-copy="life-prompt-{i}">複製提示詞</button></div><p id="life-prompt-{i}">{text}</p></div>' for i, (label, text) in enumerate(life_prompts)) + '</div>')
+N[18] = '以生活興趣開始對話：入門認識、生活應用、動手嘗試、延伸探索。主題可自行替換為咖啡、攝影、旅行、運動、音樂或植物；依已勾選來源提問。'
+# Studio exploration with reflection on preferences for this learning task.
+S[19] = make('content studio-learning', '用不同形式來學習', '<div class="studio-layout"><div><p class="lead">點選右側工作室，試試不同的學習形式。</p><div class="studio-reflection"><h3>想一想</h3><ul><li>這次學習，你比較想用耳朵聽，還是用眼睛看？</li><li>語音、影片或心智圖，哪一種能幫你理解這個主題？</li><li>換一種形式，你會發現什麼不同？</li></ul></div></div><figure class="studio-screenshot"><img src="images/notebook-studio.png" alt="Notebook 工作室截圖：語音摘要、簡報、影片摘要、心智圖、報告、學習卡、測驗與資訊圖表"></figure></div><div class="takeaway">選擇適合這次學習的形式，回到來源確認內容。</div>')
+N[19] = '讓學員依目前主題比較聽、看等不同形式，選一種試用後再換一種；以當次偏好為起點，避免固定分類成聽覺型或視覺型。'
 # Slide 18 introduces adding sources before the analysis prompts.
 edit(21, '<h2>教材分析與三題小測驗</h2>', '<h2>加入來源：準備備課資料</h2>')
 edit(21, '另建「教學備課｜年級領域單元」筆記本，加入教材PDF。', '建立「教學備課｜年級領域單元」筆記本，點選「新增來源」，加入本單元教材 PDF。')
