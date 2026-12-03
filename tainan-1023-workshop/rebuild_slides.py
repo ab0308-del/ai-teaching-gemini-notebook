@@ -42,7 +42,7 @@ journey = make('content', '今天的旅程：從資料走到教案',
     '<article><span class="card-num">03</span><h3>核心萃取</h3><p>教材分析與簡單出題</p></article>'
     '<article><span class="card-num">04</span><h3>教案煉成</h3><p>教案與一項媒材</p></article>'
     '<article><span class="card-num">05</span><h3>視覺說課</h3><p>說課簡報與回饋</p></article>'
-    '<article><span class="card-num">06</span><h3>跨螢生活</h3><p>手機／iPad 實作與收斂</p></article>'
+    '<article><span class="card-num">06</span><h3>行動學習</h3><p>手機／iPad 實作與收斂</p></article>'
     '</div><div class="takeaway">中間有一次休息。</div>')
 
 why_nb = make('content', '為什麼需要 Notebook？直接用 Gemini 不就好了？', compare(
